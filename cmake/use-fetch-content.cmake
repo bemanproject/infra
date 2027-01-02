@@ -139,7 +139,8 @@ function(Beman_provideDependency method package_name)
                     "${Beman_name}"
                     GIT_REPOSITORY "${Beman_repo}"
                     GIT_TAG "${Beman_tag}"
-                    EXCLUDE_FROM_ALL
+                    GIT_SHALLOW
+                        ON # avoids downloading the whole history
                 )
 
                 # Apply per-dependency cmake_args from the lockfile
@@ -193,8 +194,6 @@ function(Beman_provideDependency method package_name)
         endif()
     endforeach()
 endfunction()
-
-set(BEMAN_USE_FETCH_CONTENT_ENABLED ON)
 
 cmake_language(
     SET_DEPENDENCY_PROVIDER Beman_provideDependency
